@@ -1,15 +1,18 @@
-version: "3.9"
-
 services:
-  app: 
+  app:
     build: .
     container_name: prod-test
     environment:
       DB_HOST: db
     depends_on:
       - db
-    ports:
-      - "8080:8000"
+    command: ["python", "app/app.py"]
+
+  test:
+    build: .
+    depends_on:
+      - db
+    command: ["pytest", "app/test_app.py"]
 
   db:
     image: postgres:15
